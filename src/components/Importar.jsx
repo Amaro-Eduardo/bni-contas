@@ -29,7 +29,7 @@ export default function Importar({ userId, onImported, months }) {
     try {
       const b64 = await toBase64(file)
       setProcessingMsg('Extraindo e categorizando dados...')
-      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      const resp = await fetch('/api/extract', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
